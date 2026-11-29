@@ -1,0 +1,17 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../digit_classifier.srcs/sources_1/new/RAM_h.vhd" \
+"../../../../digit_classifier.srcs/sources_1/new/ROM_img.vhd" \
+
+vhdl2008 xil_defaultlib  \
+"../../../../digit_classifier.srcs/sources_1/new/ROM_w1.vhd" \
+"../../../../digit_classifier.srcs/sources_1/new/ROM_b1.vhd" \
+
+vhdl xil_defaultlib  \
+"../../../../digit_classifier.srcs/sources_1/new/layer1.vhd" \
+
+vhdl2008 xil_defaultlib  \
+"../../../../digit_classifier.srcs/sim_1/new/layer1_testbench.vhd" \
+
+# Do not sort compile order
+nosort

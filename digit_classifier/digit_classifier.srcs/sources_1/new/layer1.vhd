@@ -69,14 +69,6 @@ architecture Behavioral of layer1 is
     signal b1_addr : STD_LOGIC_VECTOR(5 downto 0);
     signal b1_data : STD_LOGIC_VECTOR(31 downto 0);
     
-    -- hidden layer ram signals
-    --signal h_en: STD_LOGIC;
-    --signal h_we : STD_LOGIC; 
-    --signal h_addr : STD_LOGIC_VECTOR (5 downto 0); 
-    -- data in and out must be unsigned for the golden model comparison
-    --signal h_di : unsigned (15 downto 0);
-    -- signal h_do : unsigned (15 downto 0);
-    
 begin
 
     imgrom : entity work.ROM_img(Behavioral)
@@ -103,17 +95,6 @@ begin
             data => b1_data
         );
         
-    -- only one instance of hram is needed so use the one in the testbench
-    --hram : entity work.RAM_h(Behavioral)
-        --port map(
-            --clk  => clk, 
-            --en   => h_en,
-            --we   => h_we, 
-            --addr => h_addr, 
-            --di   => h_di
-            --do => h_do -- output can be left undefined
-        --);
-        
     process(clk)
         variable acc : signed(15 downto 0) := (others => '0'); -- 16-bit data width worst case
         variable h_di_intermediate : signed(15 downto 0) := (others => '0');
@@ -139,16 +120,12 @@ begin
                     
                 when ADDR =>
                     -- setup address for accessing w1 and b1
-                    if (784*j + i > 50175) then 
-                        state <= DONE;
-                    else
-                        w1_addr <= std_logic_vector(to_unsigned(784*j + i, 16));
-                        img_addr <= std_logic_vector(to_unsigned(k, 4)); -- this should probably be an input to the layer to choose the desired image
-                        b1_addr <= std_logic_vector(to_unsigned(j, 6));
-                        h_addr <= std_logic_vector(to_unsigned(j, 6));
+                    w1_addr <= std_logic_vector(to_unsigned(784*j + i, 16));
+                    img_addr <= std_logic_vector(to_unsigned(k, 4)); -- this should probably be an input to the layer to choose the desired image
+                    b1_addr <= std_logic_vector(to_unsigned(j, 6));
+                    h_addr <= std_logic_vector(to_unsigned(j, 6));
                     
-                        state <= READ_ROM;
-                    end if;
+                    state <= READ_ROM;
                     
                 when READ_ROM =>
 
@@ -168,10 +145,9 @@ begin
                     
                 when MAC =>
                     if img_data(i) = '1' then
-                        acc := acc + signed(w1_data); 
+                        acc := acc + signed(((15 downto 8 => w1_data(7)) & w1_data)); --sign extend w1_data to 16 bits
                     end if;
-                        
-                    -- i <= i + 1;
+                    
                     if i < 783 then -- checking i here ensures all 783 nodes are considered and moves on to CALC_H
                         i <= i + 1;
                         state <= ADDR;

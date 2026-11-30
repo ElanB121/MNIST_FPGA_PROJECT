@@ -44,7 +44,7 @@ architecture testbench of tb_layer1 is
     
     -- testbench signals
     signal tb_l1_valid  : std_logic := '0';
-    signal tb_h_en      : std_logic;
+    signal tb_h_en      : std_logic := '0';
     signal tb_h_addr    : std_logic_vector (5 downto 0) := (others => '0');
     signal tb_h_do      : unsigned (15 downto 0);
     
@@ -58,14 +58,14 @@ architecture testbench of tb_layer1 is
 
     impure function LoadGoldenFile (FileName : in string) return GoldenType is
         file GoldenFile     : text is in FileName;
-        variable LineBuffer : line;
-        variable TempVec    : std_logic_vector(15 downto 0);
-        variable Result     : GoldenType;
+        variable GoldenLine : line;
+        variable TempVec    : std_logic_vector(31 downto 0); -- must be 32-bit becuase hread reads the MSB side first!!! >('0')<
+        variable Result     : GoldenType := (others => (others => '0'));
     begin
         for I in GoldenType'range loop
-            readline(GoldenFile, LineBuffer);
-            hread(LineBuffer, TempVec); -- Reads 4 hex characters per line (requires VHDL-2008)
-            Result(I) := unsigned(TempVec);
+            readline(GoldenFile, GoldenLine);
+            hread(GoldenLine, TempVec); -- Reads the 8 hex digits from golden_img0_hidden.mem as std_logic_vector (SLV)
+            Result(I) := unsigned(TempVec(15 downto 0)); -- convert 32-bit SLV to 16-bit SLV then 16-bit unsigned
         end loop;
         return Result;
     end function;
@@ -145,6 +145,7 @@ begin
 
         if error_count = 0 then
             report "TEST PASSED: All 64 h values match the golden .mem file!" severity note;
+            -- there should be 17 '0' results
         else
             report "TEST FAILED: Found " & integer'image(error_count) & " mismatches." severity failure;
         end if;

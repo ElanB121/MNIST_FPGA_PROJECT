@@ -52,13 +52,12 @@ architecture Behavioral of layer1 is
     
     signal i : integer range 0 to 783 := 0; -- going through image pixels
     signal j : integer range 0 to 63 := 0;  -- going through h neurons
-    signal k : integer range 0 to 15 := 0;  -- going through the 16 images
+    --signal k : integer range 0 to 15 := 0;  -- going through the 16 images
     
     signal img_en : STD_LOGIC;
     signal img_addr : STD_LOGIC_VECTOR(3 downto 0);
     signal img_data : STD_LOGIC_VECTOR(783 downto 0);
     
-    -- **all weights and biases are stored in 2's compliment**
     -- weight 1 rom signals
     signal w1_en : STD_LOGIC;
     signal w1_addr : STD_LOGIC_VECTOR(15 downto 0);
@@ -121,7 +120,7 @@ begin
                 when ADDR =>
                     -- setup address for accessing w1 and b1
                     w1_addr <= std_logic_vector(to_unsigned(784*j + i, 16));
-                    img_addr <= std_logic_vector(to_unsigned(k, 4)); -- this should probably be an input to the layer to choose the desired image
+                    img_addr <= img; -- this should probably be an input to the layer to choose the desired image
                     b1_addr <= std_logic_vector(to_unsigned(j, 6));
                     h_addr <= std_logic_vector(to_unsigned(j, 6));
                     

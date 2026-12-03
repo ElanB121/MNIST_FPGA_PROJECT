@@ -34,16 +34,17 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity layer2 is
     Port ( 
-        clk    : in std_logic;
-        img : in STD_LOGIC_VECTOR(3 downto 0);
-        digit      : out std_logic_vector(3 downto 0);
-        l2_done   : out std_logic
+        clk     : in std_logic;
+        img     : in STD_LOGIC_VECTOR(3 downto 0);
+        digit   : out std_logic_vector(3 downto 0);
+        z_k     : out signed(31 downto 0);
+        l2_done : out std_logic
     );
 end layer2;
 
 architecture Behavioral of layer2 is
     type state_type is (IDLE, L1, READ_CYCLE, ADDR, MAC, CALC_Z, DONE);
-    signal state : state_type := IDLE;
+    signal state : state_type := L1;
     
     signal j : integer range 0 to 63 := 0;
     signal k : integer range 0 to 9 := 0;
@@ -96,6 +97,7 @@ begin
     layer1 : entity work.layer1(Behavioral)
         port map (
             clk       => clk,
+            img       => img,
             l1_valid  => l1_valid,
             h_en      => l1_h_en,
             h_we      => l1_h_we, 
@@ -130,6 +132,14 @@ begin
         if rising_edge(clk) then
             -- FSM to access w1 and b1, multiply and accumulate, then store h neurons in RAM
             case state is
+            
+                when L1 =>
+                    if l1_valid = '1' then
+                        state <= IDLE;
+                    else
+                        state <= L1;
+                    end if;
+                
                 when IDLE =>
                     j <= 0;
                     k <= 0;
@@ -177,18 +187,22 @@ begin
                         k_max := std_logic_vector(to_unsigned(k, 4));
                     end if;
                         
-                    k <= k + 1; -- updating here will misalign values
+                    k <= k + 1; 
                     
                     state <= ADDR;
                     
-                when DONE =>  
-                    l2_done <= '1'; -- sets layer 1 valid to 1. only reached if CALC_H completes     
+                when DONE =>
+                    l2_done  <= '1'; -- sets layer 2 valid to 1. only reached if CALC_Z completes
+                    digit    <= k_max;  
                     w2_en    <= '0';
                     b2_en    <= '0';
-                    l2_h_en     <= '0';
+                    l2_h_en  <= '0';
                      
             end case;
-        end if;    
+            z_k <= z_intermediate; -- update output port
+        end if;
+        
     end process;
+   
           
 end Behavioral;

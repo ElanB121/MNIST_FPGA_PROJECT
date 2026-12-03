@@ -36,6 +36,7 @@ entity layer1 is
     
     port ( 
         clk      : in STD_LOGIC;
+        img      : in std_logic_vector(3 downto 0);
         l1_valid : out STD_LOGIC;
         -- output to drive RAM_h in testbench
         h_en     : out STD_LOGIC;
@@ -106,7 +107,7 @@ begin
                 when IDLE =>
                     i <= 0;
                     j <= 0;
-                    k <= 0;
+                    -- k <= 0;
                     w1_en <= '1';
                     b1_en <= '1';
                     h_en <= '1';

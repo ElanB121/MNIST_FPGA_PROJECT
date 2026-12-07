@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
+-- Company: University of South Florida
+-- Engineer: Marcos Pollan and Elan Berezovskiy
 -- 
 -- Create Date: 12/02/2026 07:00:23 PM
 -- Design Name: 
@@ -8,7 +8,7 @@
 -- Project Name: 
 -- Target Devices: 
 -- Tool Versions: 
--- Description: 
+-- Description: Testbench for checking all 10 logits against golden_img0_logits.mem
 -- 
 -- Dependencies: 
 -- 
@@ -44,10 +44,11 @@ architecture Behavioral of layer2_testbench is
     
     signal clk : std_logic := '0';
     
-    signal l2_img     : std_logic_vector(3 downto 0) := (others => '0');
+    signal l2_img     : std_logic_vector(3 downto 0);
     signal l2_digit   : std_logic_vector(3 downto 0);
-    signal curr_z_k     : signed(31 downto 0) := (others => '0');
-    signal prev_z_k     : signed(31 downto 0) := (others => '0');
+    signal curr_z_k   : signed(31 downto 0);-- keep track of current and previous z_k values to compare to golden values
+    signal tb_z_k_valid : std_logic;
+    signal tb_start_bt  : std_logic;
     signal tb_l2_done : std_logic;
     
     type GoldenType is array (0 to 9) of signed(31 downto 0);
@@ -55,7 +56,7 @@ architecture Behavioral of layer2_testbench is
     impure function LoadGoldenFile (FileName : in string) return GoldenType is
         file GoldenFile     : text is in FileName;
         variable GoldenLine : line;
-        variable TempVec    : std_logic_vector(31 downto 0); -- must be 32-bit becuase hread reads the MSB side first!!! >('0')<
+        variable TempVec    : std_logic_vector(31 downto 0); -- must be 32-bit becuase hread reads the MSB side first
         variable Result     : GoldenType := (others => (others => '0'));
     begin
         for I in GoldenType'range loop
@@ -66,16 +67,18 @@ architecture Behavioral of layer2_testbench is
         return Result;
     end function;
 
-    constant GOLDEN_H : GoldenType := LoadGoldenFile("golden_img0_logits.mem");
+    constant GOLDEN_LOGIT : GoldenType := LoadGoldenFile("golden_img0_logits.mem");
     
 begin
 
     layer2 : entity work.layer2(Behavioral)
         port map (
             clk     => clk,
+            start_bt => tb_start_bt,
             img     => l2_img,
             digit   => l2_digit,
             z_k     => curr_z_k,
+            z_k_valid => tb_z_k_valid,
             l2_done => tb_l2_done
         );
         
@@ -91,25 +94,32 @@ begin
     -- Stimulus and verification process
     verify_process : process
         variable error_count : integer := 0;
-    begin
-
-        -- wait until rising_edge(clk);
         
-        -- Sweep all 64 hidden neuron addresses
+    begin
+        l2_img <= (others => '0');
+        tb_start_bt <= '1';
+        for i in 0 to 9 loop
+            wait until rising_edge(clk);
+        end loop;
+        tb_start_bt <= '0';
+        
+        -- Check all 10 logit values
+        
         for idx in 0 to 9 loop
+        
+            wait until (tb_z_k_valid = '1') and rising_edge(clk);
+            wait for 1 ns;
             
-            wait until (curr_z_k /= prev_z_k);
-            prev_z_k <= curr_z_k;
-            
-            if curr_z_k /= GOLDEN_H(idx) then
+            if curr_z_k /= GOLDEN_LOGIT(idx) then
                 report "MISMATCH at logit " & integer'image(idx) &
-                       " | Expected: " & integer'image(to_integer(GOLDEN_H(idx))) &
-                       " (0x" & to_hstring(GOLDEN_H(idx)) & ")" & 
+                       " | Expected: " & integer'image(to_integer(GOLDEN_LOGIT(idx))) &
+                       " (0x" & to_hstring(GOLDEN_LOGIT(idx)) & ")" & 
                        " | Got: " & integer'image(to_integer(curr_z_k)) &
                        " (0x" & to_hstring(curr_z_k) & ")"
                 severity error;
                 error_count := error_count + 1;
             end if;
+            
         end loop;
 
         if error_count = 0 then

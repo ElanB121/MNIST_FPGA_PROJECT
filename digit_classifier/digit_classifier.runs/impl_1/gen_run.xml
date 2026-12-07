@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="impl_1" LaunchPart="xc7z020clg484-1" LaunchTime="1796662671">
+  <File Type="PA-TCL" Name="layer2.tcl"/>
+  <File Type="REPORTS-TCL" Name="layer2_reports.tcl"/>
+  <File Type="INIT-TIMING" Name="layer2_timing_summary_init.rpt"/>
+  <File Type="OPT-DCP" Name="layer2_opt.dcp"/>
+  <File Type="OPT-DRC" Name="layer2_drc_opted.rpt"/>
+  <File Type="OPT-UTIL" Name="layer2_utilization_opted.rpt"/>
+  <File Type="OPT-UTIL-PB" Name="layer2_utilization_opted.pb"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="layer2_methodology_drc_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="layer2.hwdef"/>
+  <File Type="OPT-TIMING" Name="layer2_timing_summary_opted.rpt"/>
+  <File Type="OPT-RQA-PB" Name="layer2_rqa_opted.pb"/>
+  <File Type="PWROPT-DCP" Name="layer2_pwropt.dcp"/>
+  <File Type="PWROPT-DRC" Name="layer2_drc_pwropted.rpt"/>
+  <File Type="PWROPT-TIMING" Name="layer2_timing_summary_pwropted.rpt"/>
+  <File Type="PLACE-DCP" Name="layer2_placed.dcp"/>
+  <File Type="PLACE-IO" Name="layer2_io_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="layer2_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="layer2_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="layer2_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="layer2_control_sets_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="layer2_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="layer2_incremental_reuse_pre_placed.rpt"/>
+  <File Type="PLACE-TIMING" Name="layer2_timing_summary_placed.rpt"/>
+  <File Type="PLACE-RQA-PB" Name="layer2_rqa_placed.pb"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="layer2_postplace_pwropt.dcp"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="layer2_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PHYSOPT-DCP" Name="layer2_physopt.dcp"/>
+  <File Type="PHYSOPT-DRC" Name="layer2_drc_physopted.rpt"/>
+  <File Type="PHYSOPT-TIMING" Name="layer2_timing_summary_physopted.rpt"/>
+  <File Type="ROUTE-ERROR-DCP" Name="layer2_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="layer2_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="layer2_routed_bb.dcp"/>
+  <File Type="ROUTE-UTIL" Name="layer2_utilization_routed.rpt"/>
+  <File Type="ROUTE-UTIL-PB" Name="layer2_utilization_routed.pb"/>
+  <File Type="ROUTE-DRC" Name="layer2_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="layer2_drc_routed.pb"/>
+  <File Type="ROUTE-DRC-RPX" Name="layer2_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="layer2_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="layer2_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="layer2_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-PWR" Name="layer2_power_routed.rpt"/>
+  <File Type="ROUTE-PWR-SUM" Name="layer2_power_summary_routed.pb"/>
+  <File Type="ROUTE-PWR-RPX" Name="layer2_power_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="layer2_route_status.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="layer2_route_status.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="layer2_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-PB" Name="layer2_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMING-RPX" Name="layer2_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-SIMILARITY" Name="layer2_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="layer2_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW" Name="layer2_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="layer2_bus_skew_routed.pb"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="layer2_bus_skew_routed.rpx"/>
+  <File Type="ROUTE-RQS-PB" Name="layer2_rqs_routed.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="layer2_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="layer2_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="layer2_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="layer2_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="layer2_timing_summary_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="layer2_bus_skew_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="layer2_bus_skew_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="layer2_bus_skew_postroute_physopted.rpx"/>
+  <File Type="NOC_TRAFFIC_SPEC_FILE" Name="layer2.nts"/>
+  <File Type="NOC_SOLUTION_FILE" Name="layer2.ncr"/>
+  <File Type="BG-BIT" Name="layer2.bit"/>
+  <File Type="BG-XML" Name="layer2.xml"/>
+  <File Type="BG-WRITE-BITSTREAM-XML" Name="write_bitstream.xml"/>
+  <File Type="BG-BIN" Name="layer2.bin"/>
+  <File Type="BITSTR-MSK" Name="layer2.msk"/>
+  <File Type="BITSTR-RBT" Name="layer2.rbt"/>
+  <File Type="BITSTR-NKY" Name="layer2.nky"/>
+  <File Type="BITSTR-BMM" Name="layer2_bd.bmm"/>
+  <File Type="BITSTR-MMI" Name="layer2.mmi"/>
+  <File Type="PDI-FILE" Name="layer2.pdi"/>
+  <File Type="BOOT-PDI-FILE" Name="layer2_boot.pdi"/>
+  <File Type="PL-PDI-FILE" Name="layer2_pld.pdi"/>
+  <File Type="RCFI_FILE" Name="layer2.rcfi"/>
+  <File Type="CFI_FILE" Name="layer2.cfi"/>
+  <File Type="RNPI_FILE" Name="layer2.rnpi"/>
+  <File Type="RCDO-FILE" Name="layer2.rcdo"/>
+  <File Type="MARKER-RNPI-FILE" Name="layer2_markers.rnpi"/>
+  <File Type="MARKER-RCDO-FILE" Name="layer2_markers.rcdo"/>
+  <File Type="BOOT_RNPI_FILE" Name="layer2_boot.rnpi"/>
+  <File Type="BOOT_MARKER_RNPI_FILE" Name="layer2_boot_markers.rnpi"/>
+  <File Type="PL_RNPI_FILE" Name="layer2_pld.rnpi"/>
+  <File Type="PL_MARKER_RNPI_FILE" Name="layer2_pld_markers.rnpi"/>
+  <File Type="PL_MASK_RNPI_FILE" Name="layer2_pld_mask.rnpi"/>
+  <File Type="PL_SHUTDOWN_RNPI_FILE" Name="layer2_pld_shutdown.rnpi"/>
+  <File Type="PL_UNMASK_RNPI_FILE" Name="layer2_pld_unmask.rnpi"/>
+  <File Type="PL-RCDO-FILE" Name="layer2_pld.rcdo"/>
+  <File Type="PL-CLEAR-RCDO-FILE" Name="layer2_pld_clear.rcdo"/>
+  <File Type="PL_MARKER_RCDO_FILE" Name="layer2_pld_markers.rcdo"/>
+  <File Type="PL_MASK_RCDO_FILE" Name="layer2_pld_mask.rcdo"/>
+  <File Type="PL_UNMASK_MARKER_RCDO_FILE" Name="layer2_pld_unmask_markers.rcdo"/>
+  <File Type="PL_UNMASK_RCDO_FILE" Name="layer2_pld_unmask.rcdo"/>
+  <File Type="NPI_FILE" Name="layer2.npi"/>
+  <File Type="RBD_FILE" Name="layer2.rbd"/>
+  <File Type="MMI-FILE" Name="layer2.mmi"/>
+  <File Type="BIF-FILE" Name="layer2.bif"/>
+  <File Type="BOOT-BIF-FILE" Name="layer2_boot.bif"/>
+  <File Type="PL-BIF-FILE" Name="layer2_pld.bif"/>
+  <File Type="LTX-FILE" Name="layer2.ltx"/>
+  <File Type="BOOT-LTX-FILE" Name="layer2_boot.ltx"/>
+  <File Type="PL-LTX-FILE" Name="layer2_pld.ltx"/>
+  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
+  <File Type="BITSTR-LTX" Name="layer2.ltx"/>
+  <File Type="BITSTR-SYSDEF" Name="layer2.sysdef"/>
+  <File Type="BG-BGN" Name="layer2.bgn"/>
+  <File Type="BG-DRC" Name="layer2.drc"/>
+  <File Type="RDI-RDI" Name="layer2.vdi"/>
+  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
+  <File Type="ROUTE-RQS" Name="layer2_routed.rqs"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS" Name="layer2_postroute_physopted.rqs"/>
+  <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PSRCDIR/sources_1/new/RAM_h.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/ROM_img.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/ROM_w1.vhd">
+      <FileInfo SFType="VHDL2008">
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/ROM_b1.vhd">
+      <FileInfo SFType="VHDL2008">
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/layer1.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/ROM_b2.vhd">
+      <FileInfo SFType="VHDL2008">
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/ROM_labels.vhd">
+      <FileInfo SFType="VHDL2008">
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/ROM_w2.vhd">
+      <FileInfo SFType="VHDL2008">
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/layer2.vhd">
+      <FileInfo SFType="VHDL2008">
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/fpga_export/w1.mem">
+      <FileInfo SFType="MIF">
+        <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/w1.mem"/>
+        <Attr Name="ImportTime" Val="1793226738"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/fpga_export/b2.mem">
+      <FileInfo SFType="MIF">
+        <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/b2.mem"/>
+        <Attr Name="ImportTime" Val="1793226738"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/fpga_export/b1.mem">
+      <FileInfo SFType="MIF">
+        <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/b1.mem"/>
+        <Attr Name="ImportTime" Val="1793226738"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/fpga_export/w2.mem">
+      <FileInfo SFType="MIF">
+        <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/w2.mem"/>
+        <Attr Name="ImportTime" Val="1793226738"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/Downloads/labels.mem">
+      <FileInfo SFType="MIF">
+        <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/labels.mem"/>
+        <Attr Name="ImportTime" Val="1796516306"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopModule" Val="layer2"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <File Path="$PSRCDIR/constrs_1/imports/supp/Zedboard-Master.xdc">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Assignments/supp/supp/Zedboard-Master.xdc"/>
+        <Attr Name="ImportTime" Val="1788358468"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2026"/>
+    <Step Id="init_design"/>
+    <Step Id="opt_design"/>
+    <Step Id="power_opt_design"/>
+    <Step Id="place_design"/>
+    <Step Id="post_place_power_opt_design"/>
+    <Step Id="phys_opt_design"/>
+    <Step Id="route_design"/>
+    <Step Id="post_route_phys_opt_design"/>
+    <Step Id="write_bitstream"/>
+  </Strategy>
+</GenRun>

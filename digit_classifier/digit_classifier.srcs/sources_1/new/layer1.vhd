@@ -37,6 +37,7 @@ entity layer1 is
     port ( 
         clk      : in STD_LOGIC;
         img      : in std_logic_vector(3 downto 0);
+        layer1_start : in std_logic;
         l1_valid : out STD_LOGIC;
         -- output to drive RAM_h in testbench
         h_en     : out STD_LOGIC;
@@ -96,7 +97,7 @@ begin
         );
         
     process(clk)
-        variable acc : signed(15 downto 0) := (others => '0'); -- 16-bit data width worst case
+        variable acc : signed(15 downto 0); -- 16-bit data width worst case
         variable h_di_intermediate : signed(15 downto 0) := (others => '0');
     
     begin
@@ -105,23 +106,28 @@ begin
             -- FSM to access w1 and b1, multiply and accumulate, then store h neurons in RAM
             case state is
                 when IDLE =>
-                    i <= 0;
-                    j <= 0;
-                    -- k <= 0;
-                    w1_en <= '1';
-                    b1_en <= '1';
-                    h_en <= '1';
-                    h_we <= '0';
-                    img_en <= '1';
-                    l1_valid <= '0';
-        
-                    -- add condition to check if start = '1'
-                    state <= ADDR;
+                    w1_en    <= '0';
+                    b1_en    <= '0';
+                    h_en     <= '0';
+                    h_we     <= '0';
+                    img_en   <= '0';
+                    if layer1_start = '1' then
+                        img_addr <= img; -- image only gets loaded once before layer 1 begins
+                        i <= 0;
+                        j <= 0;
+                        acc := (others => '0');
+                        w1_en <= '1';
+                        b1_en <= '1';
+                        h_en <= '1';
+                        h_we <= '0';
+                        img_en <= '1';
+                        l1_valid <= '0'; -- ensures l1_valid is 0 only when a new image starts so layer 2 ram signals function properly
+                        state <= ADDR;
+                    end if;
                     
                 when ADDR =>
                     -- setup address for accessing w1 and b1
                     w1_addr <= std_logic_vector(to_unsigned(784*j + i, 16));
-                    img_addr <= img; -- this should probably be an input to the layer to choose the desired image
                     b1_addr <= std_logic_vector(to_unsigned(j, 6));
                     h_addr <= std_logic_vector(to_unsigned(j, 6));
                     
@@ -145,7 +151,7 @@ begin
                     
                 when MAC =>
                     if img_data(i) = '1' then
-                        acc := acc + signed(((15 downto 8 => w1_data(7)) & w1_data)); --sign extend w1_data to 16 bits
+                        acc := acc + resize(signed(w1_data), 16); -- sign extend w1_data to 16 bits
                     end if;
                     
                     if i < 783 then -- checking i here ensures all 783 nodes are considered and moves on to CALC_H
@@ -167,8 +173,9 @@ begin
                     
                     else
                         h_di <= unsigned(h_di_intermediate);
-                    
+                        
                     end if; 
+                    h_di_intermediate := (others => '0');
                         
                     -- j <= j + 1; -- updating here will misalign values
                     state <= WRITE_RAM;
@@ -180,6 +187,10 @@ begin
                     h_en     <= '0';
                     h_we     <= '0';
                     img_en   <= '0';
+                    
+                    if layer1_start = '0' then -- prevent layer 1 from running again accidently
+                        state <= IDLE;
+                    end if;
             
             end case;
         end if;    

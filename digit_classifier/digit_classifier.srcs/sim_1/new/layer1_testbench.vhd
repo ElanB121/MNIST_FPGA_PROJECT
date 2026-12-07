@@ -25,10 +25,10 @@ use IEEE.STD_LOGIC_TEXTIO.ALL;
 library STD;
 use STD.TEXTIO.ALL;
 
-entity tb_layer1 is
-end tb_layer1;
+entity layer1_testbench is
+end layer1_testbench;
 
-architecture testbench of tb_layer1 is
+architecture testbench of layer1_testbench is
 
     -- Clock period definition (100 MHz)
     constant CLK_PERIOD : time := 10 ns;
@@ -43,10 +43,12 @@ architecture testbench of tb_layer1 is
     signal l1_h_di      : unsigned(15 downto 0);
     
     -- testbench signals
+    signal tb_img       : std_logic_vector(3 downto 0) := (others => '0');
+    signal tb_layer1_start : std_logic;
     signal tb_l1_valid  : std_logic := '0';
     signal tb_h_en      : std_logic := '0';
-    signal tb_h_addr    : std_logic_vector (5 downto 0) := (others => '0');
-    signal tb_h_do      : unsigned (15 downto 0);
+    signal tb_h_addr    : std_logic_vector(5 downto 0) := (others => '0');
+    signal tb_h_do      : unsigned(15 downto 0);
     
     -- choose between l1 and tb signals
     signal ram_en       : std_logic;
@@ -78,6 +80,8 @@ begin
     uut : entity work.layer1(Behavioral)
         port map (
             clk       => clk,
+            img       => tb_img,
+            layer1_start => tb_layer1_start,
             l1_valid  => tb_l1_valid,
             h_en      => l1_h_en,
             h_we      => l1_h_we,
@@ -114,12 +118,11 @@ begin
     verify_process : process
         variable error_count : integer := 0;
     begin
-        
+        tb_layer1_start <= '1';
         -- Wait until layer1 finishes computing all 64 neurons
-        wait until tb_l1_valid = '1';
-
-        wait until rising_edge(clk);
-        
+        wait until tb_l1_valid = '1'; -- and rising_edge(clk);
+        tb_layer1_start <= '0';
+        -- 0017 being in tb_h_do is not a problem because the ram just needs to wait another cycle to update properly
         tb_h_en <= '1';
         
         report "Layer 1 computation complete. Starting RAM_h golden comparison...";

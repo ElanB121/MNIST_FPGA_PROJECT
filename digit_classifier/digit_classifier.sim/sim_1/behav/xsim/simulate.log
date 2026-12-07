@@ -1,5 +1,3 @@
 Time resolution is 1 ps
-Note: Layer 1 computation complete. Starting RAM_h golden comparison...
-Time: 1506585 ns  Iteration: 1  Process: /tb_layer1/verify_process  File: C:/Users/littl/digit_classifier1/digit_classifier.srcs/sim_1/new/layer1_testbench.vhd
-Note: TEST PASSED: All 64 h values match the golden .mem file!
-Time: 1507226 ns  Iteration: 0  Process: /tb_layer1/verify_process  File: C:/Users/littl/digit_classifier1/digit_classifier.srcs/sim_1/new/layer1_testbench.vhd
+Note: TEST PASSED: All 10 digit predictions match the golden.csv file!
+Time: 24417915 ns  Iteration: 1  Process: /prediction_testbench/verify_process  File: C:/Users/littl/digit_classifier1/digit_classifier.srcs/sim_1/new/prediction_testbench.vhd

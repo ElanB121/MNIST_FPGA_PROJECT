@@ -1,0 +1,1 @@
+--incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" --snapshot "layer2_testbench_behav" "xil_defaultlib.layer2_testbench" -log "elaborate.log" 

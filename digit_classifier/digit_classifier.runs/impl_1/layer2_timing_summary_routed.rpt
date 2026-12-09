@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Tue Dec  8 19:30:38 2026
+| Date         : Wed Dec  9 14:38:12 2026
 | Host         : College-Chair running 64-bit major release  (build 9200)
 | Command      : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file layer2_timing_summary_routed.rpt -pb layer2_timing_summary_routed.pb -rpx layer2_timing_summary_routed.rpx -warn_on_violation
 | Design       : layer2

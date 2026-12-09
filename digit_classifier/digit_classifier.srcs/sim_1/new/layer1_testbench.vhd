@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
+-- Company: University of South Florida
+-- Engineer: Marcos Pollan and Elan Berezovskiy
 -- 
 -- Create Date: 11/24/2026 01:25:22 PM
 -- Design Name: 
@@ -55,13 +55,13 @@ architecture testbench of layer1_testbench is
     signal ram_we       : std_logic;
     signal ram_addr     : std_logic_vector(5 downto 0);
 
-    -- Golden reference storage (64 neurons x 16-bit unsigned values)
+    -- Golden hidden neuron array
     type GoldenType is array (0 to 63) of unsigned(15 downto 0);
 
     impure function LoadGoldenFile (FileName : in string) return GoldenType is
         file GoldenFile     : text is in FileName;
         variable GoldenLine : line;
-        variable TempVec    : std_logic_vector(31 downto 0); -- must be 32-bit becuase hread reads the MSB side first!!! >('0')<
+        variable TempVec    : std_logic_vector(31 downto 0); -- must be 32-bit becuase hread reads the MSB side first
         variable Result     : GoldenType := (others => (others => '0'));
     begin
         for I in GoldenType'range loop

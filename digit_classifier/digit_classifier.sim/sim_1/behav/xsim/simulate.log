@@ -1,3 +1,5 @@
 Time resolution is 1 ps
-Note: TEST PASSED: All 10 digit predictions match the golden.csv file!
-Time: 24417915 ns  Iteration: 1  Process: /prediction_testbench/verify_process  File: C:/Users/littl/digit_classifier1/digit_classifier.srcs/sim_1/new/prediction_testbench.vhd
+Note: Layer 1 computation complete. Starting RAM_h golden comparison...
+Time: 1506575 ns  Iteration: 2  Process: /layer1_testbench/verify_process  File: C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sim_1/new/layer1_testbench.vhd
+Note: TEST PASSED: All 64 h values match the golden .mem file!
+Time: 1507216 ns  Iteration: 0  Process: /layer1_testbench/verify_process  File: C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sim_1/new/layer1_testbench.vhd

@@ -54,29 +54,31 @@
 #endif
 typedef void (*funcp)(char *, char *);
 extern int main(int, char**);
-IKI_DLLESPEC extern void execute_77(char*, char *);
-IKI_DLLESPEC extern void execute_78(char*, char *);
-IKI_DLLESPEC extern void execute_71(char*, char *);
-IKI_DLLESPEC extern void execute_72(char*, char *);
-IKI_DLLESPEC extern void execute_73(char*, char *);
+IKI_DLLESPEC extern void execute_81(char*, char *);
+IKI_DLLESPEC extern void execute_82(char*, char *);
+IKI_DLLESPEC extern void execute_74(char*, char *);
+IKI_DLLESPEC extern void execute_75(char*, char *);
 IKI_DLLESPEC extern void execute_76(char*, char *);
+IKI_DLLESPEC extern void execute_79(char*, char *);
+IKI_DLLESPEC extern void execute_80(char*, char *);
 IKI_DLLESPEC extern void execute_57(char*, char *);
 IKI_DLLESPEC extern void execute_60(char*, char *);
-IKI_DLLESPEC extern void execute_70(char*, char *);
 IKI_DLLESPEC extern void execute_63(char*, char *);
+IKI_DLLESPEC extern void execute_73(char*, char *);
 IKI_DLLESPEC extern void execute_66(char*, char *);
 IKI_DLLESPEC extern void execute_69(char*, char *);
-IKI_DLLESPEC extern void execute_75(char*, char *);
+IKI_DLLESPEC extern void execute_72(char*, char *);
+IKI_DLLESPEC extern void execute_78(char*, char *);
 IKI_DLLESPEC extern void transaction_0(char*, char*, unsigned, unsigned, unsigned);
 IKI_DLLESPEC extern void vhdl_transfunc_eventcallback(char*, char*, unsigned, unsigned, unsigned, char *);
-funcp funcTab[15] = {(funcp)execute_77, (funcp)execute_78, (funcp)execute_71, (funcp)execute_72, (funcp)execute_73, (funcp)execute_76, (funcp)execute_57, (funcp)execute_60, (funcp)execute_70, (funcp)execute_63, (funcp)execute_66, (funcp)execute_69, (funcp)execute_75, (funcp)transaction_0, (funcp)vhdl_transfunc_eventcallback};
-const int NumRelocateId= 15;
+funcp funcTab[17] = {(funcp)execute_81, (funcp)execute_82, (funcp)execute_74, (funcp)execute_75, (funcp)execute_76, (funcp)execute_79, (funcp)execute_80, (funcp)execute_57, (funcp)execute_60, (funcp)execute_63, (funcp)execute_73, (funcp)execute_66, (funcp)execute_69, (funcp)execute_72, (funcp)execute_78, (funcp)transaction_0, (funcp)vhdl_transfunc_eventcallback};
+const int NumRelocateId= 17;
 
 void relocate(char *dp)
 {
-	iki_relocate(dp, "xsim.dir/layer2_testbench_behav/xsim.reloc",  (void **)funcTab, 15);
-	iki_vhdl_file_variable_register(dp + 27760);
-	iki_vhdl_file_variable_register(dp + 27816);
+	iki_relocate(dp, "xsim.dir/layer2_testbench_behav/xsim.reloc",  (void **)funcTab, 17);
+	iki_vhdl_file_variable_register(dp + 30160);
+	iki_vhdl_file_variable_register(dp + 30216);
 
 
 	/*Populate the transaction function pointer field in the whole net structure */

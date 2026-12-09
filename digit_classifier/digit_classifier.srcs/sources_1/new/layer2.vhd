@@ -152,7 +152,7 @@ begin
     process(clk)
     begin
         if rising_edge(clk) then
-            btn_sync <= btn_sync(0) & start_bt; -- 2-bit sync prevents instability
+            btn_sync <= btn_sync(0) & start_bt; -- 2-bit sync prevents instability (shift register)
 
             if btn_sync(1) /= btn_stable then
                 if debounce_cnt < 5 then -- 20 ms counter (switch to 5 for simulation)
@@ -264,7 +264,7 @@ begin
                         state <= DONE;
                     end if;
                     
-                when DONE => -- Outputs final predicted digit and l2_done signal to confirm completion
+                when DONE => -- Outputs final predicted digit, l2_done signal, and result_valid signal to confirm completion
                     l2_done  <= '1'; -- sets layer 2 valid to 1. only reached if CALC_Z completes
                     result_valid <= '1';
                     digit    <= k_max;

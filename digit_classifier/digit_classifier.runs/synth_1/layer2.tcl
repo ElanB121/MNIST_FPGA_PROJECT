@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Users/littl/digit_classifier1/digit_classifier.runs/synth_1/layer2.tcl"
+  variable script "C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.runs/synth_1/layer2.tcl"
   variable category "vivado_synth"
 }
 
@@ -57,41 +57,39 @@ if {$::dispatch::connected} {
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param general.usePosixSpawnForFork 1
-set_param chipscope.maxJobs 3
-set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z020clg484-1
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir C:/Users/littl/digit_classifier1/digit_classifier.cache/wt [current_project]
-set_property parent.project_path C:/Users/littl/digit_classifier1/digit_classifier.xpr [current_project]
+set_property webtalk.parent_dir C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.cache/wt [current_project]
+set_property parent.project_path C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language VHDL [current_project]
-set_property ip_output_repo c:/Users/littl/digit_classifier1/digit_classifier.cache/ip [current_project]
+set_property ip_output_repo c:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_mem {
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/imports/fpga_export/w1.mem
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/imports/fpga_export/b2.mem
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/imports/fpga_export/b1.mem
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/imports/fpga_export/w2.mem
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/imports/Downloads/labels.mem
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/imports/fpga_export/w1.mem
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/imports/fpga_export/b2.mem
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/imports/fpga_export/b1.mem
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/imports/fpga_export/w2.mem
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/imports/Downloads/labels.mem
 }
 read_vhdl -library xil_defaultlib {
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/RAM_h.vhd
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/ROM_img.vhd
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/layer1.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/RAM_h.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/ROM_img.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/layer1.vhd
 }
 read_vhdl -vhdl2008 -library xil_defaultlib {
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/ROM_w1.vhd
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/ROM_b1.vhd
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/ROM_b2.vhd
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/ROM_labels.vhd
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/ROM_w2.vhd
-  C:/Users/littl/digit_classifier1/digit_classifier.srcs/sources_1/new/layer2.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/ROM_w1.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/ROM_b1.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/ROM_b2.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/ROM_labels.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/ROM_w2.vhd
+  C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/sources_1/new/layer2.vhd
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -102,8 +100,8 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc C:/Users/littl/digit_classifier1/digit_classifier.srcs/constrs_1/imports/supp/Zedboard-Master.xdc
-set_property used_in_implementation false [get_files C:/Users/littl/digit_classifier1/digit_classifier.srcs/constrs_1/imports/supp/Zedboard-Master.xdc]
+read_xdc C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/constrs_1/imports/supp/Zedboard-Master.xdc
+set_property used_in_implementation false [get_files C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.srcs/constrs_1/imports/supp/Zedboard-Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]

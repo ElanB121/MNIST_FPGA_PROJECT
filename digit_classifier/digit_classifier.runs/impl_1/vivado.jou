@@ -3,12 +3,12 @@
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Mon Dec  7 12:59:28 2026
-# Process ID         : 47036
-# Current directory  : C:/Users/littl/digit_classifier1/digit_classifier.runs/impl_1
+# Start of session at: Tue Dec  8 19:31:01 2026
+# Process ID         : 30820
+# Current directory  : C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.runs/impl_1
 # Command line       : vivado.exe -log layer2.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source layer2.tcl -notrace
-# Log file           : C:/Users/littl/digit_classifier1/digit_classifier.runs/impl_1/layer2.vdi
-# Journal file       : C:/Users/littl/digit_classifier1/digit_classifier.runs/impl_1\vivado.jou
+# Log file           : C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.runs/impl_1/layer2.vdi
+# Journal file       : C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.runs/impl_1\vivado.jou
 # Running On         : College-Chair
 # Platform           : Windows 11
 # Operating System   : 26200
@@ -17,8 +17,8 @@
 # CPU Physical cores : 12
 # CPU Logical cores  : 14
 # Host memory        : 16587 MB
-# Swap memory        : 20793 MB
-# Total Virtual      : 37381 MB
-# Available Virtual  : 3246 MB
+# Swap memory        : 21474 MB
+# Total Virtual      : 38062 MB
+# Available Virtual  : 21672 MB
 #-----------------------------------------------------------
 source layer2.tcl -notrace

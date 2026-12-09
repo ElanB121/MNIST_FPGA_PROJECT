@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Mon Dec  7 13:03:14 2026
+| Date         : Tue Dec  8 19:30:38 2026
 | Host         : College-Chair running 64-bit major release  (build 9200)
 | Command      : report_methodology -file layer2_methodology_drc_routed.rpt -pb layer2_methodology_drc_routed.pb -rpx layer2_methodology_drc_routed.rpx
 | Design       : layer2
@@ -23,12 +23,12 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 13
+             Checks found: 14
 +-----------+----------+--------------------------------------------+--------+
 | Rule      | Severity | Description                                | Checks |
 +-----------+----------+--------------------------------------------+--------+
 | SYNTH-6   | Warning  | Timing of a RAM block might be sub-optimal | 2      |
-| TIMING-18 | Warning  | Missing input or output delay              | 11     |
+| TIMING-18 | Warning  | Missing input or output delay              | 12     |
 +-----------+----------+--------------------------------------------+--------+
 
 2. REPORT DETAILS
@@ -96,6 +96,11 @@ Related violations: <none>
 TIMING-18#11 Warning
 Missing input or output delay  
 An output delay is missing on l_match relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#12 Warning
+Missing input or output delay  
+An output delay is missing on result_valid relative to the rising and/or falling clock edge(s) of clk.
 Related violations: <none>
 
 

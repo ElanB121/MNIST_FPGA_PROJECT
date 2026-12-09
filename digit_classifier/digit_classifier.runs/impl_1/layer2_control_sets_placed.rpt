@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Mon Dec  7 13:01:34 2026
+| Date         : Tue Dec  8 19:30:01 2026
 | Host         : College-Chair running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file layer2_control_sets_placed.rpt
 | Design       : layer2
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    21 |
-|    Minimum number of control sets                        |    21 |
+| Total control sets                                       |    22 |
+|    Minimum number of control sets                        |    22 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    75 |
+| Unused register locations in slices containing registers |    82 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,8 +39,8 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    21 |
-| >= 0 to < 4        |     2 |
+| Total control sets |    22 |
+| >= 0 to < 4        |     3 |
 | >= 4 to < 6        |     6 |
 | >= 6 to < 8        |     3 |
 | >= 8 to < 10       |     0 |
@@ -58,12 +58,12 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              20 |           10 |
+| No           | No                    | No                     |              20 |            8 |
 | No           | No                    | Yes                    |               0 |            0 |
 | No           | Yes                   | No                     |               0 |            0 |
-| Yes          | No                    | No                     |             282 |           77 |
+| Yes          | No                    | No                     |             283 |           72 |
 | Yes          | No                    | Yes                    |               0 |            0 |
-| Yes          | Yes                   | No                     |             143 |           43 |
+| Yes          | Yes                   | No                     |             143 |           45 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
 
@@ -73,27 +73,28 @@ Table of Contents
 +----------------+-------------------------------------------+----------------------------------+------------------+----------------+--------------+
 |  Clock Signal  |               Enable Signal               |         Set/Reset Signal         | Slice Load Count | Bel Load Count | Bels / Slice |
 +----------------+-------------------------------------------+----------------------------------+------------------+----------------+--------------+
-|  clk_IBUF_BUFG | l2_h_en                                   | b2rom/data[10]_i_1_n_0           |                1 |              1 |         1.00 |
 |  clk_IBUF_BUFG | l2_done_i_1_n_0                           |                                  |                1 |              1 |         1.00 |
-|  clk_IBUF_BUFG | layer1/FSM_sequential_state_reg[2]_0      | FSM_sequential_state_reg_n_0_[3] |                2 |              4 |         2.00 |
-|  clk_IBUF_BUFG | layer1/l1_h_en                            | layer1/imgrom/data[681]_i_1_n_0  |                1 |              4 |         4.00 |
-|  clk_IBUF_BUFG | layer1/l1_h_en                            | layer1/imgrom/data[712]_i_1_n_0  |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | l2_h_en                                   | b2rom/data[10]_i_1_n_0           |                1 |              1 |         1.00 |
+|  clk_IBUF_BUFG | digit[3]_i_2_n_0                          |                                  |                1 |              1 |         1.00 |
 |  clk_IBUF_BUFG | k[3]_i_1_n_0                              | j[5]_i_1__0_n_0                  |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | layer1/l1_h_en                            | layer1/imgrom/data[712]_i_1_n_0  |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | layer1/l1_h_en                            | layer1/imgrom/data[681]_i_1_n_0  |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | layer1/FSM_sequential_state_reg[2]_0      | FSM_sequential_state_reg_n_0_[3] |                1 |              4 |         4.00 |
 |  clk_IBUF_BUFG | label_addr[0]                             |                                  |                1 |              4 |         4.00 |
-|  clk_IBUF_BUFG | digit[3]_i_2_n_0                          | digit[3]_i_1_n_0                 |                2 |              5 |         2.50 |
-|  clk_IBUF_BUFG | layer1/CEB2                               | layer1/j[5]_i_1_n_0              |                2 |              6 |         3.00 |
-|  clk_IBUF_BUFG | layer1/CEP                                |                                  |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | digit[3]_i_2_n_0                          | digit[3]_i_1_n_0                 |                3 |              5 |         1.67 |
 |  clk_IBUF_BUFG | j[5]_i_2__0_n_0                           | j[5]_i_1__0_n_0                  |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | layer1/CEP                                |                                  |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | layer1/CEB2                               | layer1/j[5]_i_1_n_0              |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | layer1/img_addr[0]                        |                                  |                2 |             10 |         5.00 |
+|  clk_IBUF_BUFG | b2_addr[3]_i_1_n_0                        |                                  |                3 |             10 |         3.33 |
 |  clk_IBUF_BUFG | layer1/CEC                                | layer1/i[9]_i_1_n_0              |                4 |             10 |         2.50 |
-|  clk_IBUF_BUFG | layer1/img_addr[0]                        |                                  |                3 |             10 |         3.33 |
-|  clk_IBUF_BUFG | b2_addr[3]_i_1_n_0                        |                                  |                2 |             10 |         5.00 |
-|  clk_IBUF_BUFG | l2_h_en                                   |                                  |                4 |             13 |         3.25 |
+|  clk_IBUF_BUFG | l2_h_en                                   |                                  |                3 |             13 |         4.33 |
 |  clk_IBUF_BUFG | layer1/h_di[14]_i_2_n_0                   | layer1/h_di[14]_i_1_n_0          |                4 |             15 |         3.75 |
 |  clk_IBUF_BUFG | layer1/imgrom/FSM_sequential_state_reg[0] | layer1/acc[15]_i_1_n_0           |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG |                                           |                                  |               10 |             20 |         2.00 |
-|  clk_IBUF_BUFG | acc0_i_1_n_0                              | acc[31]_i_1_n_0                  |               10 |             32 |         3.20 |
-|  clk_IBUF_BUFG | b2rom/FSM_sequential_state_reg[0]         | k_max[3]_i_1_n_0                 |                9 |             36 |         4.00 |
-|  clk_IBUF_BUFG | layer1/l1_h_en                            |                                  |               64 |            238 |         3.72 |
+|  clk_IBUF_BUFG |                                           |                                  |                8 |             20 |         2.50 |
+|  clk_IBUF_BUFG | acc0_i_1_n_0                              | acc[31]_i_1_n_0                  |                9 |             32 |         3.56 |
+|  clk_IBUF_BUFG | b2rom/FSM_sequential_state_reg[0]         | k_max[3]_i_1_n_0                 |               10 |             36 |         3.60 |
+|  clk_IBUF_BUFG | layer1/l1_h_en                            |                                  |               59 |            238 |         4.03 |
 +----------------+-------------------------------------------+----------------------------------+------------------+----------------+--------------+
 
 

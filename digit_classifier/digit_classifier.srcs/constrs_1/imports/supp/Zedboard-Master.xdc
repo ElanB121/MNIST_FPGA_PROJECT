@@ -183,13 +183,15 @@ set_property PACKAGE_PIN U22 [get_ports {digit[2]}];  # "LD2"
 set_property PACKAGE_PIN U21 [get_ports {digit[3]}];  # "LD3"
 
 #set_property PACKAGE_PIN V22 [get_ports {LD4}];  # "LD4"
-#set_property PACKAGE_PIN W22 [get_ports {LD5}];  # "LD5"
+
+# L2 done LED (only flashes for a cycle
+set_property PACKAGE_PIN W22 [get_ports {l2_done}];  # "LD5"
 
 # Result matched label LED
 set_property PACKAGE_PIN U19 [get_ports {l_match}];  # "LD6"
 
 # Valid Result LED
-set_property PACKAGE_PIN U14 [get_ports {l2_done}];  # "LD7"
+set_property PACKAGE_PIN U14 [get_ports {result_valid}];  # "LD7"
 
 # ----------------------------------------------------------------------------
 # VGA Output - Bank 33

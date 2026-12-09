@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="72" Path="C:/Users/littl/digit_classifier1/digit_classifier.xpr">
+<Project Product="Vivado" Version="7" Minor="72" Path="C:/Users/littl/MNIST_FPGA_PROJECT/digit_classifier/digit_classifier.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="4222c143fbc6494c8ec01fab8b232046"/>
@@ -134,7 +134,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/fpga_export/w1.mem">
         <FileInfo SFType="MIF">
-          <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/w1.mem"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/w1.mem"/>
           <Attr Name="ImportTime" Val="1793226738"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -142,7 +142,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/fpga_export/b2.mem">
         <FileInfo SFType="MIF">
-          <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/b2.mem"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/b2.mem"/>
           <Attr Name="ImportTime" Val="1793226738"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -150,7 +150,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/fpga_export/b1.mem">
         <FileInfo SFType="MIF">
-          <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/b1.mem"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/b1.mem"/>
           <Attr Name="ImportTime" Val="1793226738"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -158,7 +158,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/fpga_export/w2.mem">
         <FileInfo SFType="MIF">
-          <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/w2.mem"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../Fall 2026 Semester/CDA 4253/Final Project/MNIST_FPGA-main/MNIST_FPGA-main/fpga_export/w2.mem"/>
           <Attr Name="ImportTime" Val="1793226738"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -166,7 +166,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/Downloads/labels.mem">
         <FileInfo SFType="MIF">
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/labels.mem"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../Downloads/labels.mem"/>
           <Attr Name="ImportTime" Val="1796516306"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -181,7 +181,7 @@
       <Filter Type="Constrs"/>
       <File Path="$PSRCDIR/constrs_1/imports/supp/Zedboard-Master.xdc">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Fall 2026 Semester/CDA 4253/Assignments/supp/supp/Zedboard-Master.xdc"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../Fall 2026 Semester/CDA 4253/Assignments/supp/supp/Zedboard-Master.xdc"/>
           <Attr Name="ImportTime" Val="1788358468"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -231,7 +231,7 @@
       </File>
       <File Path="$PSRCDIR/sim_1/imports/Downloads/golden.csv">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/golden.csv"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../Downloads/golden.csv"/>
           <Attr Name="ImportTime" Val="1796255006"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
